@@ -25,6 +25,7 @@ return [
         'numeric' => 'Le champ :attribute ne peut être supérieur à :max.',
         'string' => 'Le champ :attribute ne peut contenir plus de :max caractères.',
     ],
+    'lowercase' => 'Le champ :attribute doit être en minuscules.',
     'min' => [
         'array' => 'Le champ :attribute doit contenir au moins :min éléments.',
         'file' => 'Le fichier :attribute doit peser au moins :min kilo-octets.',

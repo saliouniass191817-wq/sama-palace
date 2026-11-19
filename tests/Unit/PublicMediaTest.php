@@ -8,10 +8,29 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Mockery;
 use RuntimeException;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class PublicMediaTest extends TestCase
 {
+    public function test_it_rejects_images_above_thirty_six_megapixels_before_decoding(): void
+    {
+        $oversizedPng = "\x89PNG\r\n\x1a\n".pack('N', 13).'IHDR'.pack('N2', 7000, 7000)."\x08\x02\x00\x00\x00";
+        $disk = Mockery::mock(LaravelS3Adapter::class);
+        Storage::shouldReceive('disk')->with('s3')->andReturn($disk);
+
+        try {
+            PublicMedia::storeForForm(
+                UploadedFile::fake()->createWithContent('oversized.png', $oversizedPng),
+                'products',
+                'image',
+            );
+            $this->fail('The oversized image should be rejected.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('image', $exception->errors());
+        }
+    }
+
     public function test_it_extracts_paths_from_current_and_legacy_supabase_urls(): void
     {
         config([

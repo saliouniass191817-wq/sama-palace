@@ -46,7 +46,7 @@ class AdminProductController extends Controller
             Product::create($validated);
         }
 
-        return redirect()->route('admin.products.index')->with('success', 'Le produit a été créé.');
+        return redirect()->route('admin.products.index')->with('success', __('messages.admin.product_created'));
     }
 
     public function edit(Product $product): View
@@ -76,10 +76,10 @@ class AdminProductController extends Controller
                 $product->image,
             );
         } elseif (! $product->update($validated)) {
-            throw new RuntimeException('Le produit n’a pas pu être mis à jour.');
+            throw new RuntimeException(__('messages.admin.product_update_failed'));
         }
 
-        return redirect()->route('admin.products.index')->with('success', 'Le produit a été mis à jour.');
+        return redirect()->route('admin.products.index')->with('success', __('messages.admin.product_updated'));
     }
 
     public function destroy(Product $product): RedirectResponse
@@ -87,11 +87,11 @@ class AdminProductController extends Controller
         $image = $product->image;
 
         if (! $product->delete()) {
-            throw new RuntimeException('Le produit n’a pas pu être supprimé.');
+            throw new RuntimeException(__('messages.admin.product_delete_failed'));
         }
 
         PublicMedia::delete($image);
 
-        return redirect()->route('admin.products.index')->with('success', 'Le produit a été supprimé.');
+        return redirect()->route('admin.products.index')->with('success', __('messages.admin.product_deleted'));
     }
 }

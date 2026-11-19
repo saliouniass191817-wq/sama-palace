@@ -13,7 +13,7 @@ use Throwable;
 
 class PublicMedia
 {
-    public static function store(UploadedFile $file, string $directory, string $disk = 's3'): string
+    public static function store(UploadedFile $file, string $directory, string $disk = 's3', string $field = 'image'): string
     {
         // Supabase Storage controls public reads at the bucket level. Sending
         // an S3 object ACL (via Flysystem's `visibility` option) is unsupported.
@@ -24,7 +24,7 @@ class PublicMedia
         }
 
         $path = $file->hashName($directory);
-        $image = self::prepareImage($file);
+        $image = self::prepareImage($file, $field);
         $stream = fopen('php://temp', 'w+b');
 
         if ($stream === false) {
@@ -59,7 +59,7 @@ class PublicMedia
         return $path;
     }
 
-    private static function prepareImage(UploadedFile $file): string
+    private static function prepareImage(UploadedFile $file, string $field): string
     {
         $mimeType = $file->getMimeType();
         $encoder = match ($mimeType) {
@@ -79,6 +79,20 @@ class PublicMedia
             throw new RuntimeException('The uploaded image could not be read.');
         }
 
+        $dimensions = @getimagesizefromstring($contents);
+
+        if ($dimensions === false) {
+            throw ValidationException::withMessages([
+                $field => __('messages.media.invalid_image'),
+            ]);
+        }
+
+        if ($dimensions[0] * $dimensions[1] > 36_000_000) {
+            throw ValidationException::withMessages([
+                $field => __('messages.media.dimensions_too_large'),
+            ]);
+        }
+
         if (! function_exists('imagecreatefromstring')) {
             throw new RuntimeException('GD is required to process uploaded images.');
         }
@@ -87,6 +101,40 @@ class PublicMedia
 
         if ($source === false) {
             throw new RuntimeException('The uploaded image could not be decoded.');
+        }
+
+        if ($mimeType === 'image/jpeg' && function_exists('exif_read_data')) {
+            $exif = @exif_read_data($file->getRealPath(), 'IFD0', true);
+            $orientation = $exif['IFD0']['Orientation'] ?? $exif['Orientation'] ?? null;
+
+            if (is_int($orientation) || (is_string($orientation) && ctype_digit($orientation))) {
+                $orientation = (int) $orientation;
+                $rotation = match ($orientation) {
+                    3, 4 => 180,
+                    5, 6 => -90,
+                    7, 8 => 90,
+                    default => 0,
+                };
+
+                if ($rotation !== 0) {
+                    $rotated = imagerotate($source, $rotation, 0);
+
+                    if ($rotated === false) {
+                        imagedestroy($source);
+
+                        throw new RuntimeException('The uploaded image orientation could not be applied.');
+                    }
+
+                    imagedestroy($source);
+                    $source = $rotated;
+                }
+
+                if (in_array($orientation, [2, 4, 5, 7], true) && ! imageflip($source, IMG_FLIP_HORIZONTAL)) {
+                    imagedestroy($source);
+
+                    throw new RuntimeException('The uploaded image orientation could not be applied.');
+                }
+            }
         }
 
         $sourceWidth = imagesx($source);
@@ -135,7 +183,9 @@ class PublicMedia
     public static function storeForForm(UploadedFile $file, string $directory, string $field, string $disk = 's3'): string
     {
         try {
-            return self::store($file, $directory, $disk);
+            return self::store($file, $directory, $disk, $field);
+        } catch (ValidationException $exception) {
+            throw $exception;
         } catch (Throwable $exception) {
             $message = $exception->getMessage();
 

@@ -48,7 +48,7 @@ class AdminShopController extends Controller
             Shop::create($validated);
         }
 
-        return redirect()->route('admin.shops.index')->with('success', 'La boutique a été créée.');
+        return redirect()->route('admin.shops.index')->with('success', __('messages.admin.shop_created'));
     }
 
     public function edit(Shop $shop): View
@@ -78,10 +78,10 @@ class AdminShopController extends Controller
                 $shop->logo,
             );
         } elseif (! $shop->update($validated)) {
-            throw new RuntimeException('La boutique n’a pas pu être mise à jour.');
+            throw new RuntimeException(__('messages.admin.shop_update_failed'));
         }
 
-        return redirect()->route('admin.shops.index')->with('success', 'La boutique a été mise à jour.');
+        return redirect()->route('admin.shops.index')->with('success', __('messages.admin.shop_updated'));
     }
 
     public function destroy(Shop $shop): RedirectResponse
@@ -90,7 +90,7 @@ class AdminShopController extends Controller
         $logo = $shop->logo;
 
         if (! $shop->delete()) {
-            throw new RuntimeException('La boutique n’a pas pu être supprimée.');
+            throw new RuntimeException(__('messages.admin.shop_delete_failed'));
         }
 
         foreach ($productImages as $image) {
@@ -99,6 +99,6 @@ class AdminShopController extends Controller
 
         PublicMedia::delete($logo);
 
-        return redirect()->route('admin.shops.index')->with('success', 'La boutique a été supprimée.');
+        return redirect()->route('admin.shops.index')->with('success', __('messages.admin.shop_deleted'));
     }
 }

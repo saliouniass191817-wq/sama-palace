@@ -29,12 +29,14 @@ class ManageShopRequest extends FormRequest
             'slug' => [
                 'required',
                 'string',
+                'alpha_dash',
+                'lowercase',
                 'max:255',
                 Rule::unique('shops', 'slug')->ignore($shopId),
             ],
             'description' => ['nullable', 'string', 'max:1000'],
             'phone' => ['required', 'string', 'max:30', 'regex:/^\+[1-9][0-9]{7,14}$/'],
-            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:max_width=6000,max_height=6000', 'max:5120'],
         ];
     }
 }

@@ -90,6 +90,22 @@ class AdminManagementTest extends TestCase
             ->assertDontSeeText('Awa Boutique Updated');
     }
 
+    public function test_admin_shop_slug_must_be_lowercase_alpha_dash(): void
+    {
+        $admin = User::factory()->create();
+        $admin->forceFill(['role' => 'admin'])->save();
+        $owner = User::factory()->create();
+
+        $this->actingAs($admin)
+            ->post(route('admin.shops.store'), [
+                'user_id' => $owner->id,
+                'name' => 'Awa Boutique',
+                'slug' => 'Awa-Boutique',
+                'phone' => '+221770000002',
+            ])
+            ->assertSessionHasErrors('slug');
+    }
+
     public function test_admin_can_create_update_and_delete_a_seller_account(): void
     {
         $admin = User::factory()->create();

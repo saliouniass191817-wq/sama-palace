@@ -29,7 +29,7 @@ class AdminUserController extends Controller
     {
         User::create($request->validated());
 
-        return redirect()->route('admin.users.index')->with('success', 'Le compte a été créé.');
+        return redirect()->route('admin.users.index')->with('success', __('messages.admin.user_created'));
     }
 
     public function edit(User $user): View
@@ -46,10 +46,10 @@ class AdminUserController extends Controller
         }
 
         if (! $user->update($validated)) {
-            throw new RuntimeException('Le compte n’a pas pu être mis à jour.');
+            throw new RuntimeException(__('messages.admin.user_update_failed'));
         }
 
-        return redirect()->route('admin.users.index')->with('success', 'Le compte a été mis à jour.');
+        return redirect()->route('admin.users.index')->with('success', __('messages.admin.user_updated'));
     }
 
     public function destroy(Request $request, User $user): RedirectResponse
@@ -62,7 +62,7 @@ class AdminUserController extends Controller
         $shopLogo = $shop?->logo;
 
         if (! $user->delete()) {
-            throw new RuntimeException('Le compte n’a pas pu être supprimé.');
+            throw new RuntimeException(__('messages.admin.user_delete_failed'));
         }
 
         foreach ($productImages as $image) {
@@ -71,6 +71,6 @@ class AdminUserController extends Controller
 
         PublicMedia::delete($shopLogo);
 
-        return redirect()->route('admin.users.index')->with('success', 'Le compte a été supprimé.');
+        return redirect()->route('admin.users.index')->with('success', __('messages.admin.user_deleted'));
     }
 }

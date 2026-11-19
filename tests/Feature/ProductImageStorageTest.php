@@ -35,8 +35,8 @@ class ProductImageStorageTest extends TestCase
                 $this->assertArrayNotHasKey('ACL', $request);
                 $processedImage = stream_get_contents($request['Body']);
                 $dimensions = getimagesizefromstring($processedImage);
-                $this->assertSame(1200, $dimensions[0]);
-                $this->assertSame(600, $dimensions[1]);
+                $this->assertSame(600, $dimensions[0]);
+                $this->assertSame(1200, $dimensions[1]);
                 $this->assertStringNotContainsString('Exif', $processedImage);
 
                 return true;
@@ -83,7 +83,10 @@ class ProductImageStorageTest extends TestCase
         $jpeg = ob_get_clean();
         imagedestroy($image);
 
-        $tiff = "II*\0".pack('V', 8).pack('v', 0).pack('V', 0);
+        $tiff = "II*\0".pack('V', 8)
+            .pack('v', 1)
+            .pack('v', 0x0112).pack('v', 3).pack('V', 1).pack('v', 6)."\0\0"
+            .pack('V', 0);
         $exif = "Exif\0\0".$tiff;
         $segment = "\xFF\xE1".pack('n', strlen($exif) + 2).$exif;
 
