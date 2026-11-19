@@ -7,13 +7,13 @@
     <meta property="og:site_name" content="{{ config('app.name', 'Sama Palace') }}">
     <meta property="og:title" content="@yield('meta_title', trim($__env->yieldContent('title')) ?: config('app.name', 'Sama Palace'))">
     <meta property="og:description" content="@yield('meta_description', __('messages.ui.site_description'))">
-    <meta property="og:image" content="@yield('meta_image', asset('images/logo.png'))">
+    <meta property="og:image" content="@yield('meta_image', asset('images/og-default.png'))">
     <meta property="og:url" content="@yield('meta_url', url()->current())">
     <meta property="og:type" content="@yield('meta_type', 'website')">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('meta_title', trim($__env->yieldContent('title')) ?: config('app.name', 'Sama Palace'))">
     <meta name="twitter:description" content="@yield('meta_description', __('messages.ui.site_description'))">
-    <meta name="twitter:image" content="@yield('meta_image', asset('images/logo.png'))">
+    <meta name="twitter:image" content="@yield('meta_image', asset('images/og-default.png'))">
     @if (trim($__env->yieldContent('meta_price')) !== '')
         <meta property="product:price:amount" content="@yield('meta_price')">
         <meta property="product:price:currency" content="@yield('meta_currency', 'XOF')">

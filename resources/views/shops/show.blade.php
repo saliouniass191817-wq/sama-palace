@@ -4,8 +4,8 @@
 @section('title', $shop->name)
 @section('meta_title', $shop->name.' | '.config('app.name', 'Sama Palace'))
 @section('meta_description', \Illuminate\Support\Str::limit($shop->description ?: __('messages.ui.shop_description_public'), 200))
-@section('meta_image', $shop->logo_url ?: $previewProduct?->image_url ?: asset('images/logo.png'))
-@section('meta_price', $previewProduct ? number_format((float) $previewProduct->price, 2, '.', '') : '')
+@section('meta_image', $shop->logo_url ?: $previewProduct?->image_url ?: asset('images/og-default.png'))
+@section('meta_type', 'website')
 
 @section('content')
 <div class="container-storefront mx-auto">

@@ -21,4 +21,12 @@ class UserColumnMigrationTest extends TestCase
         $this->assertNotContains('lastName', $columns);
         $this->assertNotContains('adress', $columns);
     }
+
+    public function test_users_role_index_is_removed_without_removing_the_role_column(): void
+    {
+        $indexNames = array_column(Schema::getIndexes('users'), 'name');
+
+        $this->assertContains('role', Schema::getColumnListing('users'));
+        $this->assertNotContains('users_role_index', $indexNames);
+    }
 }
