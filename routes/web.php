@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\AccountEmailController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ShopController;
@@ -20,6 +22,14 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:5,1');
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:login');
+    Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:password-reset-link')
+        ->name('password.email');
+    Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
+    Route::post('/reset-password/{token}', [NewPasswordController::class, 'store'])
+        ->middleware('throttle:password-reset')
+        ->name('password.update');
 });
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
@@ -30,7 +40,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [ShopController::class, 'dashboard'])->name('dashboard');
     Route::put('/account/email', [AccountEmailController::class, 'update'])
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:account-email-update')
         ->name('account.email.update');
     Route::get('/shops', fn () => redirect()->route('dashboard'))->name('shops.index');
     Route::get('/shops/create', [ShopController::class, 'create'])->name('shops.create');

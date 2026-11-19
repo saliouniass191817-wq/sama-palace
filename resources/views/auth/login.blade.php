@@ -22,6 +22,7 @@
                 <div class="mb-3">
                     <label class="form-label" for="login-password">{{ __('messages.ui.password') }}</label>
                     <input class="form-control" id="login-password" type="password" name="password" required>
+                    <a class="small d-inline-block mt-2" href="{{ route('password.request') }}">{{ __('messages.ui.forgot_password_link') }}</a>
                 </div>
                 <div class="form-check mb-4">
                     <input class="form-check-input" type="checkbox" name="remember" value="1" id="remember">

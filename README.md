@@ -6,7 +6,7 @@ Micro Commerce is a Laravel storefront for shops and products. It uses PostgreSQ
 
 - PHP 8.4 or newer with the extensions required by Laravel and PostgreSQL (`pdo_pgsql`)
 - Composer
-- Node.js 20 or newer and npm
+- Node.js 22 or newer and npm
 - PostgreSQL with the `citext` extension available
 
 ## Local setup
@@ -57,6 +57,8 @@ Required Render environment variables:
 - `AWS_PUBLIC_URL` or the configured Supabase public storage URL
 - `TRUSTED_PROXIES`
 - `LOG_CHANNEL`
-- Optional administrator variables: `ADMIN_PHONE`, `ADMIN_PASSWORD`, `ADMIN_FIRST_NAME`, `ADMIN_LAST_NAME`, `ADMIN_ADDRESS`
+- Optional administrator variables: `ADMIN_PHONE`, `ADMIN_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_FIRST_NAME`, `ADMIN_LAST_NAME`, `ADMIN_ADDRESS`
+
+For password-reset email delivery on Render, configure `MAIL_MAILER=smtp`, `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, and `MAIL_FROM_NAME` in the service's environment settings. Keep `MAIL_MAILER=log` for local development.
 
 Enter secret values only in the Render environment settings or Supabase dashboard. Do not commit credentials or put real values in this README or `.env.example`.
