@@ -6,9 +6,9 @@ use App\Support\PublicMedia;
 use Illuminate\Filesystem\AwsS3V3Adapter as LaravelS3Adapter;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Mockery;
 use RuntimeException;
-use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class PublicMediaTest extends TestCase
