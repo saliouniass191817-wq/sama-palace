@@ -116,6 +116,7 @@ class AdminManagementTest extends TestCase
             'first_name' => 'Awa',
             'last_name' => 'Diop',
             'phone' => '+221770000001',
+            'email' => 'seller@gmail.com',
             'address' => 'Dakar',
             'password' => 'secret-password',
             'role' => 'admin',
@@ -128,6 +129,7 @@ class AdminManagementTest extends TestCase
             'first_name' => 'Awa Updated',
             'last_name' => 'Diop',
             'phone' => '+221770000001',
+            'email' => 'seller@gmail.com',
             'address' => 'Dakar',
         ])->assertRedirect(route('admin.users.index'));
 

@@ -12,9 +12,14 @@ class ManageUserRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $phone = $this->input('phone');
+        $email = $this->input('email');
 
         if (is_string($phone)) {
             $this->merge(['phone' => preg_replace('/[\s().-]+/', '', $phone)]);
+        }
+
+        if (is_string($email)) {
+            $this->merge(['email' => strtolower(trim($email))]);
         }
     }
 
@@ -37,6 +42,12 @@ class ManageUserRequest extends FormRequest
                 'max:30',
                 'regex:/^\+[1-9][0-9]{7,14}$/',
                 Rule::unique('users', 'phone')->ignore($userId),
+            ],
+            'email' => [
+                'nullable',
+                'email:rfc,dns',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($userId),
             ],
             'address' => ['required', 'string', 'max:255'],
             'password' => [

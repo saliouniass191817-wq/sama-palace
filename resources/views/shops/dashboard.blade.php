@@ -4,6 +4,19 @@
 
 @section('content')
 <div class="container-narrow mx-auto">
+    @if (! $user->email)
+        <div class="alert alert-warning" role="alert">
+            <p class="mb-3">{{ __('messages.account.add_email_for_recovery') }}</p>
+            <form method="POST" action="{{ route('account.email.update') }}" class="d-flex flex-column flex-sm-row gap-2">
+                @csrf
+                @method('PUT')
+                <label class="visually-hidden" for="account-email">{{ __('messages.ui.email') }}</label>
+                <input class="form-control" id="account-email" type="email" name="email" value="{{ old('email') }}" autocomplete="email" required>
+                <button class="btn btn-success btn-custom text-nowrap" type="submit">{{ __('messages.ui.update_email') }}</button>
+            </form>
+        </div>
+    @endif
+
     @if (! $shop)
         <div class="app-card p-4 p-md-5 text-center">
             <div class="section-kicker mb-2">{{ __('messages.ui.your_shop') }}</div>

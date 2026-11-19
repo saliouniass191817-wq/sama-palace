@@ -7,6 +7,10 @@ return [
         'invalid_credentials' => 'Le numéro de téléphone ou le mot de passe est incorrect.',
         'logged_out' => 'Vous êtes déconnecté.',
     ],
+    'account' => [
+        'add_email_for_recovery' => 'Ajoutez votre e-mail pour pouvoir récupérer votre compte.',
+        'email_updated' => 'Votre adresse e-mail a été mise à jour.',
+    ],
     'shop' => [
         'already_owned' => 'Vous possédez déjà une boutique.',
         'created' => 'Boutique créée avec succès.',
@@ -146,6 +150,8 @@ return [
         'first_name' => 'Prénom',
         'last_name' => 'Nom de famille',
         'phone' => 'Téléphone',
+        'email' => 'Adresse e-mail',
+        'update_email' => 'Enregistrer mon e-mail',
         'address' => 'Adresse',
         'confirm_password' => 'Confirmer le mot de passe',
         'already_registered' => 'Déjà inscrit ?',

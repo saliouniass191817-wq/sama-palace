@@ -27,6 +27,7 @@ class UserFactory extends Factory
             'first_name' => fake()->firstName(),
             'last_name' => fake()->lastName(),
             'phone' => fake()->unique()->numerify('+22177#######'),
+            'email' => fake()->unique()->safeEmail(),
             'address' => fake()->address(),
             'password' => static::$password ??= 'password',
             'remember_token' => Str::random(10),

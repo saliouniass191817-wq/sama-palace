@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminShopController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\AccountEmailController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CartController;
@@ -28,6 +29,9 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [ShopController::class, 'dashboard'])->name('dashboard');
+    Route::put('/account/email', [AccountEmailController::class, 'update'])
+        ->middleware('throttle:5,1')
+        ->name('account.email.update');
     Route::get('/shops', fn () => redirect()->route('dashboard'))->name('shops.index');
     Route::get('/shops/create', [ShopController::class, 'create'])->name('shops.create');
     Route::post('/shops', [ShopController::class, 'store'])->name('shops.store');

@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             'first_name' => 'Awa',
             'last_name' => 'Diop',
             'phone' => '+221771234567',
+            'email' => 'awa@example.test',
             'address' => 'Dakar, Senegal',
             'password' => 'password',
         ]);

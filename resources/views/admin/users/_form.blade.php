@@ -20,6 +20,10 @@
             <input class="form-control" id="phone" name="phone" value="{{ old('phone', $user->phone ?? '') }}" placeholder="+221771234567" required>
         </div>
         <div class="col-md-6">
+            <label class="form-label" for="email">{{ __('messages.ui.email') }}</label>
+            <input class="form-control" id="email" type="email" name="email" value="{{ old('email', $user->email ?? '') }}" autocomplete="email">
+        </div>
+        <div class="col-md-6">
             <label class="form-label" for="address">{{ __('messages.ui.address') }}</label>
             <input class="form-control" id="address" name="address" value="{{ old('address', $user->address ?? '') }}" required>
         </div>

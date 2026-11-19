@@ -30,7 +30,8 @@ class ShopController extends Controller
 
     public function dashboard(Request $request): View
     {
-        $shop = $request->user()
+        $user = $request->user();
+        $shop = $user
             ->shop()
             ->withCount('products')
             ->first();
@@ -44,7 +45,7 @@ class ShopController extends Controller
                 ->paginate(12);
         }
 
-        return view('shops.dashboard', compact('shop', 'products'));
+        return view('shops.dashboard', compact('shop', 'products', 'user'));
     }
 
     public function create(Request $request): RedirectResponse|View

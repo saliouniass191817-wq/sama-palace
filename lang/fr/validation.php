@@ -45,6 +45,7 @@ return [
         'first_name' => 'prénom',
         'last_name' => 'nom',
         'phone' => 'numéro de téléphone',
+        'email' => 'adresse e-mail',
         'address' => 'adresse',
         'password' => 'mot de passe',
         'password_confirmation' => 'confirmation du mot de passe',

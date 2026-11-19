@@ -27,6 +27,10 @@
                 <input class="form-control" id="register-phone" aria-label="{{ __('messages.ui.phone') }}" name="phone" value="{{ old('phone') }}" placeholder="+221771234567" required>
             </div>
             <div class="col-12">
+                <label class="form-label" for="register-email">{{ __('messages.ui.email') }}</label>
+                <input class="form-control" id="register-email" type="email" name="email" value="{{ old('email') }}" autocomplete="email" required>
+            </div>
+            <div class="col-12">
                 <label class="form-label">{{ __('messages.ui.address') }}</label>
                 <input class="form-control" id="register-address" aria-label="{{ __('messages.ui.address') }}" name="address" value="{{ old('address') }}" required>
             </div>

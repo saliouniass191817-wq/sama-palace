@@ -50,6 +50,21 @@ class RateLimitTest extends TestCase
         $this->post(route('register'), [])->assertTooManyRequests();
     }
 
+    public function test_account_email_updates_are_limited_to_five_requests_per_minute(): void
+    {
+        $user = User::factory()->create(['email' => null]);
+
+        for ($attempt = 1; $attempt <= 5; $attempt++) {
+            $this->actingAs($user)
+                ->put(route('account.email.update'), ['email' => 'seller@gmail.com'])
+                ->assertRedirect(route('dashboard'));
+        }
+
+        $this->actingAs($user)
+            ->put(route('account.email.update'), ['email' => 'seller@gmail.com'])
+            ->assertTooManyRequests();
+    }
+
     public function test_whatsapp_order_clicks_are_throttled_and_not_logged_after_the_limit(): void
     {
         $user = User::factory()->create();

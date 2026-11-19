@@ -18,6 +18,7 @@ class AdminUserSeederTest extends TestCase
         config([
             'admin.phone' => '+221770000005',
             'admin.password' => 'a-strong-admin-password',
+            'admin.email' => ' ADMIN@EXAMPLE.COM ',
             'admin.first_name' => 'Aminata',
             'admin.last_name' => 'Admin',
             'admin.address' => 'Dakar',
@@ -31,6 +32,7 @@ class AdminUserSeederTest extends TestCase
 
         $this->assertTrue($admin->isAdmin());
         $this->assertTrue(Hash::check('a-strong-admin-password', $admin->password));
+        $this->assertSame('admin@example.com', $admin->email);
     }
 
     public function test_admin_seeder_does_not_promote_an_existing_seller(): void
