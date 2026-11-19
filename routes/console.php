@@ -19,3 +19,14 @@ Artisan::command('sessions:prune-expired', function () {
 })->purpose('Delete expired database sessions');
 
 Schedule::command('sessions:prune-expired')->daily();
+
+Artisan::command('visitors:prune', function () {
+    $cutoff = now()->subDays(90)->toDateString();
+    $deleted = DB::table('visitor_visits')
+        ->where('visited_on', '<', $cutoff)
+        ->delete();
+
+    $this->info("Pruned {$deleted} old visitor records.");
+})->purpose('Delete visitor records older than 90 days');
+
+Schedule::command('visitors:prune')->daily();

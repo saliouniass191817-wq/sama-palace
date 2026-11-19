@@ -24,6 +24,7 @@ class AdminVisitorStatsTest extends TestCase
         $this->recordVisit('203.0.113.10', route('home'));
         $this->recordVisit('203.0.113.10', route('shops.public', $shop->slug));
         $this->recordVisit('203.0.113.10', route('home'));
+        $this->flushSession();
         $this->recordVisit('203.0.113.11', route('shops.public', $shop->slug));
 
         $admin = User::factory()->create();

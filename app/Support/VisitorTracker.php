@@ -31,18 +31,36 @@ class VisitorTracker
             $scopes[] = ['scope_key' => 'shop:'.$shop->id, 'shop_id' => $shop->id];
         }
 
-        $records = array_map(
-            fn (array $scope): array => [
+        $session = $request->hasSession() ? $request->session() : null;
+        $records = [];
+        $sessionFlags = [];
+
+        foreach ($scopes as $scope) {
+            $sessionFlag = 'visit_counted:'.$date.':'.$scope['scope_key'];
+
+            if ($session?->has($sessionFlag)) {
+                continue;
+            }
+
+            $records[] = [
                 'visitor_hash' => $visitorHash,
                 'visited_on' => $date,
                 'scope_key' => $scope['scope_key'],
                 'shop_id' => $scope['shop_id'],
                 'created_at' => $now,
                 'updated_at' => $now,
-            ],
-            $scopes,
-        );
+            ];
+            $sessionFlags[] = $sessionFlag;
+        }
+
+        if ($records === []) {
+            return;
+        }
 
         DB::table('visitor_visits')->insertOrIgnore($records);
+
+        foreach ($sessionFlags as $sessionFlag) {
+            $session?->put($sessionFlag, true);
+        }
     }
 }

@@ -36,9 +36,13 @@ GitHub Actions runs the PHP tests against PostgreSQL, checks Pint formatting and
 
 ## Sessions
 
-Production uses database-backed sessions (`SESSION_DRIVER=database`). The app schedules `sessions:prune-expired` daily; configure a Render Cron Job to run `php artisan schedule:run` every minute for Laravel's scheduled tasks to execute.
+Production uses database-backed sessions (`SESSION_DRIVER=database`).
 
 As an alternative, set `SESSION_DRIVER=cookie` to keep the encrypted session payload in the browser rather than a database row. Cookie sessions avoid session-table writes but are limited by browser cookie size and are harder to revoke server-side.
+
+## Tâches planifiées
+
+Créez un Render Cron Job exécutant `php artisan schedule:run` chaque minute. Cette configuration est indispensable : le planificateur exécute `sessions:prune-expired` et `visitors:prune` chaque jour.
 
 ## Deployment
 
