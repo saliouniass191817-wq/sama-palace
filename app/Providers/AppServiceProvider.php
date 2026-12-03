@@ -32,7 +32,9 @@ class AppServiceProvider extends ServiceProvider
         TrustProxies::at(config('trustedproxy.proxies'));
 
         RateLimiter::for('login', function (Request $request) {
-            $key = Str::transliterate(Str::lower($request->input('phone', '')).'|'.$request->ip());
+            $phone = $request->input('phone');
+            $phone = is_string($phone) ? $phone : '';
+            $key = Str::transliterate(Str::lower($phone).'|'.$request->ip());
 
             return Limit::perMinute(5)->by($key);
         });

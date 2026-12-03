@@ -26,6 +26,14 @@ class RateLimitTest extends TestCase
         ])->assertTooManyRequests();
     }
 
+    public function test_login_with_non_string_phone_returns_validation_error(): void
+    {
+        $this->post(route('login'), [
+            'phone' => ['+221770000000'],
+            'password' => 'wrong-password',
+        ])->assertRedirect()->assertSessionHasErrors('phone');
+    }
+
     public function test_login_rate_limit_is_scoped_to_phone_and_ip(): void
     {
         for ($attempt = 1; $attempt <= 5; $attempt++) {

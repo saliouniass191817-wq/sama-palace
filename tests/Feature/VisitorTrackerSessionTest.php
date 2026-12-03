@@ -24,7 +24,10 @@ class VisitorTrackerSessionTest extends TestCase
         ]);
         $visitorWrites = 0;
         DB::listen(function (QueryExecuted $query) use (&$visitorWrites): void {
-            if (str_starts_with(strtolower($query->sql), 'insert or ignore into "visitor_visits"')) {
+            // insertOrIgnore() compiles differently per driver: "insert or ignore"
+            // (SQLite), "insert ignore" (MySQL) or "insert ... on conflict do nothing"
+            // (PostgreSQL). Count any insert into the table.
+            if (preg_match('/^insert\b.*?\binto [`"]?visitor_visits[`"]?/i', $query->sql) === 1) {
                 $visitorWrites++;
             }
         });
